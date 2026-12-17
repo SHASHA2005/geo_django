@@ -1,0 +1,21 @@
+{%extends 'base.html' %}
+
+{% block title %} <title>Creer un établissement</title>{% endblock %}
+{% block content %}
+
+    <div class="container">
+        <h1>
+            Creer un établissement
+        </h1>
+    form method="post">
+            {% csrf_token %} 
+            {{ form }}
+            <button type="submit">Creer</button>
+        </form>
+        
+        
+    </div>
+    {% endblock %}
+
+
+</html>

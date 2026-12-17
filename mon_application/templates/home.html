@@ -1,0 +1,28 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+
+<nav class="navbar">
+    <ul class="navbar-ul">
+        <li>
+            <a href="{% url 'etablissement-liste' %}">Liste des établissements</a>
+        </li>
+        <li>
+            <a href="{% url 'etablissement-home' %}">Accueil</a>
+        </li>
+    </ul>
+</nav>
+
+<h1>Bienvenue</h1>
+
+<p>Explorez notre carte interactive</p>
+
+<img src="{% static 'image/poste-de-sante-mbour.jpg' %}"
+     alt="Poste de santé"
+     class="image">
+
+{% endblock %}

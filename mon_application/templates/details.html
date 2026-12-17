@@ -1,0 +1,19 @@
+{%extends 'base.html' %}
+
+{% block title %} <title>Détails de l'établissement</title>{% endblock %}
+{% block content %}
+
+    <div class="container">
+        <h1>
+            {{ etablissement.nom }}
+        </h1>
+        <p>
+            Categorie: {{ etablissement.categorie.nom }}
+        </p>
+        
+        
+    </div>
+    {% endblock %}
+
+
+</html>
