@@ -1,0 +1,78 @@
+
+{
+ 
+  "Département": "Thiès",
+  "communes": [
+        {
+          "nom": "Thiès Est",
+          "etablissements": [
+            {
+              "nom": "Centre Hospitalier Régional El Hadji Ahmadou Sakhir Ndiéguène",
+              "categorie": "hôpital",
+              "statut": "public"
+            },
+            {
+              "nom": "Établissement Hospitalier Militaire de Thiès",
+              "categorie": "hôpital",
+              "statut": "public_militaire"
+             
+            },
+            {
+              "nom": "Hôpital Saint-Jean-de-Dieu",
+              "categorie": "hôpital",
+              "statut": "privé_non_lucratif"
+             
+            },
+            {
+              "nom": "Clinique La Sagesse",
+              "categorie": "clinique",
+              "statut": "privé"
+              
+            },
+            {
+              "nom": "Clinique Dialibatou",
+              "categorie": "clinique",
+              "statut": "privé"
+            },
+            {
+              "nom": "Clinique Foulo",
+              "categorie": "clinique",
+              "statut": "privé"
+            },
+            {
+              "nom": "Clinique Vision Médicale Coumba",
+              "categorie": "clinique",
+              "statut": "privé"
+            }
+          ]
+        },
+        {
+          "nom": "Thiès Ouest",
+          "etablissements": [
+            {
+              "nom": "Poste de santé de Mbour 3",
+              "categorie": "poste de sante",
+              "statut": "public"
+            }
+          ]
+        },
+        {
+          "nom": "Thiès Nord",
+          "etablissements": [
+            {
+              "nom": "Poste de santé Sainte-Anne",
+              "categorie": "poste de sante",
+              "statut": "public"
+            },
+            {
+              "nom": "Poste de santé Grand Thiès",
+              "categorie": "poste de sante",
+              "statut": "public"
+            }
+          ]
+        }
+      ]
+     
+    
+}  
+      

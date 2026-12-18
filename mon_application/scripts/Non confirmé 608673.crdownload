@@ -1,0 +1,24 @@
+from mon_application.models import Etablissement,Categorie
+import json 
+
+def run():
+    # Charger les données depuis le fichier JSON
+    with open('mon_application/scripts/etablissements_sante_region_thies.json', 'r', encoding='utf-8') as file:
+        data = json.load(file)
+
+    # Parcourir les données et créer les instances d'Etablissement
+    for item in data['communes']:
+        for etablissement in item['etablissements']:
+            nom = etablissement['nom']
+            categorie_nom = etablissement['categorie']
+
+            # Récupérer ou créer la catégorie correspondante
+            categorie, created = Categorie.objects.get_or_create(nom=categorie_nom)
+
+            # Créer l'établissement
+             Etablissement.objects.create(
+                nom=nom,
+                categorie=categorie)
+          
+
+    print("Les établissements ont été créés avec succès.")
