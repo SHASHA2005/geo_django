@@ -31,3 +31,7 @@ def creer_etablissement(request):
     else:
         form = EtablissementForm()
     return render(request, 'creer_etablissement.html', {'form': form})
+
+
+def carte(request):
+    return render(request, 'carte.html')    

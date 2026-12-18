@@ -24,5 +24,18 @@ class Commune(models.Model):
     class Meta:
         ordering=['nom']
 
+
+
     def __str__(self):
         return self.nom 
+
+class carte(models.Model):
+    nom = models.CharField(max_length=100, unique=True)
+    poly = models.MultiPolygonField(srid=4326,null=True,blank=True)
+    class Meta:
+        ordering=['nom']
+
+
+
+    def __str__(self):
+        return self.nom

@@ -2,27 +2,233 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Accueil{% endblock %}
+{% block title %}Accueil - Structures sanitaires{% endblock %}
 
 {% block content %}
+
+<style>
+    .navbar {
+        background: #234b62;
+        padding: 15px 25px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+    }
+
+    .navbar-ul {
+        display: flex;
+        justify-content: center;
+        gap: 35px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar-ul a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .navbar-ul a:hover {
+        color: #8de0c2;
+    }
+
+    .welcome {
+        background: linear-gradient(135deg, #234b62, #397d83);
+        color: white;
+        padding: 45px 25px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .intro {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .intro h2 {
+        color: #234b62;
+        margin-bottom: 15px;
+    }
+
+    .intro p {
+        line-height: 1.8;
+        text-align: justify;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin: 30px 0;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        border-bottom: 4px solid #397d83;
+    }
+
+    .card h3 {
+        color: #234b62;
+        margin-bottom: 15px;
+    }
+
+    .card p {
+        font-size: 35px;
+        font-weight: bold;
+        color: #319779;
+        margin-bottom: 8px;
+    }
+
+    .image-container {
+        text-align: center;
+        margin: 35px 0;
+    }
+
+    .image {
+        width: 100%;
+        max-width: 850px;
+        height: 380px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .image-caption {
+        margin-top: 12px;
+        color: #666;
+        font-style: italic;
+    }
+
+    .actions {
+        text-align: center;
+        margin: 30px 0;
+    }
+
+    .btn {
+        display: inline-block;
+        background: #234b62;
+        color: white;
+        padding: 13px 25px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .btn:hover {
+        background: #397d83;
+    }
+
+    @media(max-width: 600px) {
+        .cards {
+            grid-template-columns: 1fr;
+        }
+
+        .navbar-ul {
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+    }
+</style>
 
 <nav class="navbar">
     <ul class="navbar-ul">
         <li>
-            <a href="{% url 'etablissement-liste' %}">Liste des établissements</a>
-        </li>
-        <li>
             <a href="{% url 'etablissement-home' %}">Accueil</a>
+        </li>
+
+        <li>
+            <a href="{% url 'etablissement-liste' %}">
+                Liste des structures sanitaires
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'carte' %}">Carte interactive</a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin:index' %}">Administration</a>
         </li>
     </ul>
 </nav>
 
-<h1>Bienvenue</h1>
+<div class="welcome">
+    <h1>Bienvenue sur notre plateforme SIG</h1>
+    <p>
+        Cartographie et localisation des structures sanitaires
+        dans les différentes communes.
+    </p>
+</div>
 
-<p>Explorez notre carte interactive</p>
+<section class="intro">
 
-<img src="{% static 'image/poste-de-sante-mbour.jpg' %}"
-     alt="Poste de santé"
-     class="image">
+    <h2>Présentation du projet</h2>
+
+    <p>
+        Cette plateforme a pour objectif de faciliter la visualisation
+        et la localisation des structures sanitaires réparties dans
+        les différentes communes étudiées.
+
+        Elle permet d'explorer les communes, d'identifier les structures
+        sanitaires présentes sur chaque territoire et de mieux comprendre
+        leur répartition géographique.
+
+        Grâce aux outils de géomatique et de cartographie numérique,
+        les utilisateurs pourront consulter les informations relatives
+        aux structures sanitaires et visualiser leur position sur une
+        carte interactive.
+    </p>
+
+</section>
+
+<section class="cards">
+
+    <div class="card">
+        <h3>Communes étudiées</h3>
+        <p>15</p>
+        <small>Communes recensées</small>
+    </div>
+
+    <div class="card">
+        <h3>Structures sanitaires</h3>
+        <p>109</p>
+        <small>Structures recensées</small>
+    </div>
+
+</section>
+
+<div class="image-container">
+
+    <img src="{% static 'image/poste-de-sante-mbour.jpg' %}"
+         alt="Poste de santé à Mbour"
+         class="image">
+
+    <p class="image-caption">
+        Exemple de structure sanitaire dans la zone d'étude.
+    </p>
+
+</div>
+
+<div class="actions">
+
+    <a href="{% url 'etablissement-liste' %}" class="btn">
+        Découvrir les structures sanitaires
+    </a>
+
+</div>
 
 {% endblock %}

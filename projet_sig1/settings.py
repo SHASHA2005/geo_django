@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     'mon_application',
     'django_bootstrap5',
     'django.contrib.gis',
+    'django_extensions'
 
 ]
 
