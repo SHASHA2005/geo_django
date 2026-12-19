@@ -7,4 +7,6 @@ urlpatterns = [
     path('etablissements/home/', views.home, name='etablissement-home'),
     path('creer_etablissement/', views.creer_etablissement, name='creer_etablissement'),
     path('carte/', views.carte, name='carte'),
+     path('api/etablissements/', views.geoJSON, name='etablissements-geojson'),
+     path('api/communes/', views.communes_geojson, name='communes-geojson'),
 ]

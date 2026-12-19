@@ -181,3 +181,40 @@ if GDAL_DIR.exists():
     os.environ.setdefault('GDAL_DATA', str(GDAL_DIR))
 if PROJ_DIR.exists():
     os.environ.setdefault('PROJ_LIB', str(PROJ_DIR))
+LEAFLET_CONFIG = {
+    'SPATIAL_EXTENT': (-17.6, 12.3, -11.3, 16.7),
+    'ATTRIBUTION_PREFIX': 'Sowelhaz@gmail.com',
+    'FORCE_IMAGE_PATH': True,
+    'MINIMAP': False,
+
+    'TILES': [
+        ('OpenstreetsMap', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            'maxZoom': 19,
+            'attribution': '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        }),
+        ('ESRI Satellite', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            'attribution': 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+            'maxZoom': 18,
+        }),
+        ('Google Satellite', 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+            'attribution': 'Google Satellite',
+            'maxZoom': 20,
+        }),
+        ('Terrain', 'https://mt1.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
+            'attribution': 'Google Terrain',
+            'maxZoom': 20,
+        }),
+        ('OpenTopoMap', 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+            'maxZoom': 17,
+            'attribution': 'Map data: &copy; OpenStreetMap contributors',
+        }),
+    ],
+
+    'DEFAULT_CENTER': (14.7912, -16.9615),
+    'DEFAULT_ZOOM': 17,
+    'MIN_ZOOM': 3,
+    'MAX_ZOOM': 20,
+    'DEFAULT_PRECISION': 6,
+    'NO_GLOBALS': False,
+    'RESET_VIEW': False,
+}
