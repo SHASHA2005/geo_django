@@ -1,24 +1,19 @@
-
 {% extends 'base.html' %}
 {% load static %}
 {% load leaflet_tags %}
 
-{% block title %}
-Carte interactive des structures sanitaires
-{% endblock %}
+{% block title %}Carte interactive des structures sanitaires{% endblock %}
 
 {% block head %}
-<!-- Leaflet -->
     {% leaflet_css %}
     {% leaflet_js %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="{% static 'js/map.js' %}"></script>
 {% endblock %}
 
-
-
-
 {% block content %}
-
 <header>
     <h1>Cartographie des structures sanitaires</h1>
     <p>Système d'information géographique et gestion territoriale</p>
@@ -26,37 +21,61 @@ Carte interactive des structures sanitaires
 
 <nav>
     <a href="{% url 'etablissement-home' %}">Accueil</a>
-
-    <a href="{% url 'etablissement-liste' %}">
-        Structures sanitaires
-    </a>
-
+    <a href="{% url 'etablissement-liste' %}">Structures sanitaires</a>
     <a href="{% url 'carte' %}">Carte interactive</a>
-
     <a href="{% url 'admin:index' %}">Administration</a>
 </nav>
 
-<main class="page-container">
+<main class="carte-page">
+    <div class="carte-layout">
 
-    <section class="map-section">
+        <aside class="sidebar" id="sidebar">
 
-        <h2>Carte interactive des structures sanitaires</h2>
+    <section class="sb-section">
+        <h3>Rechercher une structure</h3>
+        <div class="recherche-box">
+            <input id="f-recherche" type="search" placeholder="Tapez un nom..." autocomplete="off">
+            <ul id="suggestions" class="suggestions"></ul>
+        </div>
+    </section>
 
-        <p class="map-description">
-            Explorez les différentes communes et découvrez
-            la localisation des structures sanitaires.
-            Cette carte permet de visualiser leur répartition
-            spatiale et de consulter leurs informations.
-        </p>
-        
+    <section class="sb-section">
+        <h3>Filtres</h3>
 
-{% leaflet_map "map" callback="window.map_init_basic" %}    </section>
+        <label for="f-commune">Commune</label>
+        <select id="f-commune"><option value="">Toutes les communes</option></select>
 
+        <label>Catégories</label>
+        <div id="f-cats"></div>
+
+        <label class="switch">
+            <input type="checkbox" id="f-choro" checked>
+            <span>Colorer les communes selon le nombre de structures</span>
+        </label>
+
+        <button type="button" class="btn btn-sombre" id="btn-reset">Réinitialiser</button>
+
+        <div class="resume">
+            <span class="resume-nombre" id="resume-nombre">0</span>
+            <span id="resume-detail"></span>
+        </div>
+    </section>
+
+    <section class="sb-section">
+        <h3>Statistiques par commune</h3>
+        <div id="stats"></div>
+    </section>
+</aside>
+
+        <div class="carte-zone">
+            {% leaflet_map "map" callback="window.map_init_basic" %}
+            <button type="button" class="toggle-sb" id="btn-sidebar">☰ Filtres</button>
+        </div>
+    </div>
 </main>
 
 <footer>
     <p>Projet SIG - Cartographie des structures sanitaires</p>
     <p>Application développée avec Django et Leaflet</p>
 </footer>
-
 {% endblock %}
