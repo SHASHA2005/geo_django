@@ -1,18 +1,29 @@
+
 {% load static %}
 {% load django_bootstrap5 %}
+{% load leaflet_tags %}
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}App santé{% endblock %}</title>
+    <title>{% block title %}Application Santé{% endblock %}</title>
 
+    <!-- CSS personnalisé -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
+    <!-- Bootstrap -->
     {% bootstrap_css %}
-    {% bootstrap_javascript %}
+
+    <!-- Leaflet -->
+    {% leaflet_css %}
+    {% leaflet_js %}
+
+    {% block extra_css %}{% endblock %}
+
 </head>
 
 <body>
@@ -20,5 +31,11 @@
     {% block content %}
     {% endblock %}
 
+    <!-- Bootstrap JavaScript -->
+    {% bootstrap_javascript %}
+
+    {% block extra_js %}{% endblock %}
+
 </body>
+
 </html>
