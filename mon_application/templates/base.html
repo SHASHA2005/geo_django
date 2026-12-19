@@ -1,7 +1,7 @@
 
 {% load static %}
 {% load django_bootstrap5 %}
-{% load leaflet_tags %}
+
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -18,11 +18,11 @@
     <!-- Bootstrap -->
     {% bootstrap_css %}
 
-    <!-- Leaflet -->
-    {% leaflet_css %}
-    {% leaflet_js %}
+    
 
     {% block extra_css %}{% endblock %}
+    {% block head %}
+    {% endblock %}
 
 </head>
 

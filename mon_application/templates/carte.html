@@ -1,10 +1,20 @@
 
 {% extends 'base.html' %}
 {% load static %}
+{% load leaflet_tags %}
 
 {% block title %}
 Carte interactive des structures sanitaires
 {% endblock %}
+
+{% block head %}
+<!-- Leaflet -->
+    {% leaflet_css %}
+    {% leaflet_js %}
+{% endblock %}
+
+
+
 
 {% block content %}
 
@@ -104,7 +114,7 @@ Carte interactive des structures sanitaires
             spatiale et de consulter leurs informations.
         </p>
 
-        <div id="map">{% leaflet_map "map" %}</div>
+        <div id="map" style="height: 550px;">{% leaflet_map "map" %}</div>
 
     </section>
 
